@@ -934,3 +934,743 @@
     font-size: 15px;
   }
 }
+/* =========================================================
+   ECLIPSE — iPHONE INSTALLED PWA FIX
+   Top safe area, Add Trade buttons & bottom navigation
+   ========================================================= */
+
+@media screen and (max-width: 680px) and (display-mode: standalone) {
+
+  /* APP CONTAINER */
+  .app-shell {
+    min-height: 100dvh;
+    padding-top: env(safe-area-inset-top, 0px);
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  /* MAIN CONTENT */
+  .main-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 100dvh;
+    margin-left: 0;
+    padding-top: 0;
+    padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* TOP BAR */
+  .topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    height: auto;
+    min-height: 48px;
+    padding: 5px 0;
+    gap: 6px;
+    overflow: visible;
+  }
+
+  /* Hide menu and search in standalone mobile app */
+  .menu-toggle,
+  .search-box {
+    display: none !important;
+  }
+
+  /* TOP ACTIONS */
+  .top-actions {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    flex: 1;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .top-actions .notification {
+    display: none !important;
+  }
+
+  /* ADD TRADE BUTTON */
+  .top-actions .primary-button {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 9px 14px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border-radius: 8px;
+  }
+
+  /* PAGE HEADING */
+  .page-heading {
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+    padding: 10px 0 12px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .page-heading h1 {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  /* =======================================================
+     BOTTOM NAVIGATION
+     ======================================================= */
+
+  .sidebar {
+    position: fixed !important;
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 62px;
+
+    padding: 5px 5px
+      calc(5px + env(safe-area-inset-bottom, 0px));
+
+    margin: 0;
+    transform: none !important;
+    transition: none !important;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    background: #080c13;
+    border: none;
+    border-top: 1px solid #1a2635;
+
+    box-shadow: none !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    z-index: 100;
+  }
+
+  .sidebar.open {
+    transform: none !important;
+  }
+
+  /* Remove desktop sidebar elements */
+  .sidebar .brand,
+  .sidebar .sidebar-promo,
+  .sidebar .profile-button {
+    display: none !important;
+  }
+
+  /* Navigation container */
+  .desktop-nav {
+    width: 100%;
+    height: 58px;
+    padding: 2px 3px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-around;
+
+    gap: 2px;
+  }
+
+  /* Individual tabs */
+  .nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 52px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 2px;
+    gap: 4px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    color: #77879c;
+
+    font-size: 8px;
+    line-height: 1;
+
+    box-shadow: none !important;
+    filter: none !important;
+
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+  }
+
+  /* Navigation icons */
+  .nav-item svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    filter: none !important;
+  }
+
+  /* Active tab — subtle cyan, no neon glow */
+  .nav-item.active {
+    color: #00d9ff;
+
+    background: rgba(0, 217, 255, 0.07);
+
+    border: 1px solid rgba(0, 217, 255, 0.18);
+
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  .nav-item.active svg {
+    color: #00d9ff;
+    filter: none !important;
+  }
+
+  /* Remove pseudo-element glow if present */
+  .nav-item::before,
+  .nav-item::after,
+  .nav-item.active::before,
+  .nav-item.active::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Disable mobile menu overlay */
+  .mobile-overlay {
+    display: none !important;
+  }
+
+  /* DASHBOARD SPACING */
+  .eclipse-dashboard {
+    padding-bottom: 10px;
+    gap: 10px;
+  }
+
+  /* METRIC CARDS */
+  .eclipse-metrics-grid {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .eclipse-metric-card {
+    min-width: 0;
+    min-height: 90px;
+    padding: 10px;
+  }
+
+  .eclipse-metric-header {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+    gap: 5px;
+  }
+
+  .eclipse-metric-header svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .eclipse-metric-card h2 {
+    font-size: clamp(15px, 4.5vw, 19px);
+    margin: 10px 0 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .metric-bottom {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    font-size: 7px;
+    gap: 4px 7px;
+  }
+
+  /* PERIOD SELECTOR */
+  .dashboard-period-toolbar {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 9px;
+  }
+
+  .dashboard-period-buttons {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .dashboard-period-buttons button {
+    min-width: 0;
+    padding: 7px 2px;
+    font-size: 8px;
+    white-space: nowrap;
+  }
+
+  /* AI PANEL */
+  .eclipse-ai-panel {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ai-panel-top {
+    min-width: 0;
+    padding: 0 9px;
+    gap: 6px;
+  }
+
+  .ai-panel-label {
+    min-width: 0;
+    font-size: 8px;
+    letter-spacing: 0.8px;
+    gap: 6px;
+  }
+
+  .ai-live-badge {
+    font-size: 6px;
+    padding: 3px 5px;
+    white-space: nowrap;
+  }
+
+  .ai-version {
+    display: none;
+  }
+
+  .ai-panel-content {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 6px 12px 14px;
+    gap: 8px;
+  }
+
+  .ai-visual {
+    width: 100%;
+    height: 132px;
+    transform: none;
+  }
+
+  .orbit-two,
+  .orbit-three {
+    width: 155px;
+    height: 155px;
+  }
+
+  .ai-analysis {
+    min-width: 0;
+    padding: 0;
+  }
+
+  .ai-analysis h2 {
+    font-size: 21px;
+    margin: 9px 0;
+  }
+
+  .ai-analysis p {
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  .ai-insight-chips {
+    gap: 5px;
+  }
+
+  .ai-insight-chips span {
+    font-size: 8px;
+    padding: 5px 7px;
+  }
+
+  .ai-action-button {
+    max-width: 100%;
+    font-size: 9px;
+    padding: 9px 11px;
+  }
+
+  .ai-panel-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-panel-footer > div {
+    min-width: 0;
+    padding: 10px;
+  }
+
+  .ai-panel-footer > div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .ai-panel-footer > div:nth-child(1),
+  .ai-panel-footer > div:nth-child(2) {
+    border-bottom: 1px solid #1b293a;
+  }
+
+  .ai-panel-footer span {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+
+  .ai-panel-footer strong {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  /* LOWER PANELS */
+  .eclipse-lower-grid,
+  .analytics-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .eclipse-chart-panel,
+  .eclipse-recent-panel,
+  .analytics-chart-panel {
+    min-width: 0;
+    width: 100%;
+    padding: 11px;
+  }
+
+  .eclipse-equity-chart,
+  .analytics-equity-chart {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* RECENT TRADES */
+  .eclipse-recent-row {
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      minmax(45px, 0.6fr)
+      minmax(0, 1fr);
+
+    gap: 6px;
+    padding: 9px 2px;
+  }
+
+  .recent-direction {
+    display: none;
+  }
+
+  .recent-symbol {
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .recent-symbol strong,
+  .recent-result strong {
+    font-size: 9px;
+  }
+
+  /* TABLES */
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 680px;
+  }
+
+  /* ANALYTICS */
+  .analytics-page,
+  .analytics-header {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .analytics-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .analytics-range {
+    width: 100%;
+  }
+
+  .analytics-range button {
+    flex: 1 1 auto;
+    padding: 7px 6px;
+  }
+
+  .analytics-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .analytics-card {
+    min-width: 0;
+    padding: 11px;
+  }
+
+  .analytics-card strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  /* CALENDAR */
+  .calendar-panel {
+    padding: 10px;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .calendar-cell,
+  .calendar-cell.blank {
+    min-width: 0;
+    min-height: 60px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .calendar-day-number {
+    font-size: 9px;
+  }
+
+  .calendar-trade-count {
+    font-size: 6px;
+  }
+
+  .calendar-day-pnl {
+    font-size: 7px;
+  }
+
+  .calendar-weekday {
+    padding: 4px 0;
+    font-size: 6px;
+  }
+
+  /* RULES */
+  .rules-page,
+  .rules-create-card,
+  .rules-custom-category {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .rules-page-header,
+  .rules-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rules-custom-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rules-custom-header .rules-summary {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .rule-form,
+  .rules-custom-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rule-form input,
+  .rules-custom-form .rule-title-input {
+    grid-column: auto;
+  }
+
+  .rule-item {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .rule-actions {
+    flex: 0 0 auto;
+  }
+
+  /* SETTINGS */
+  .settings-page,
+  .settings-panel {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .setting-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .setting-row input:not([type="checkbox"]),
+  .setting-row select {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* TRADE MODAL */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .trade-modal {
+    width: 100%;
+    max-height: 94dvh;
+    border-radius: 12px;
+  }
+
+  .modal-header {
+    padding: 12px 14px;
+  }
+
+  .trade-modal form {
+    padding: 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .form-field {
+    min-width: 0;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+  }
+
+}
+
+/* =========================================================
+   SMALL IPHONES
+   ========================================================= */
+
+@media screen and (max-width: 390px) and (display-mode: standalone) {
+
+  .top-actions .primary-button {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .nav-item {
+    font-size: 7px;
+    gap: 3px;
+  }
+
+  .nav-item svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .eclipse-metric-card {
+    padding: 9px;
+    min-height: 88px;
+  }
+
+  .eclipse-metric-header {
+    font-size: 6.5px;
+    letter-spacing: 0.6px;
+  }
+
+  .eclipse-metric-card h2 {
+    font-size: 15px;
+  }
+
+  .metric-bottom {
+    font-size: 6.5px;
+  }
+
+  .dashboard-period-buttons button {
+    font-size: 7px;
+  }
+
+  .ai-panel-label {
+    font-size: 7px;
+  }
+
+  .ai-live-badge {
+    letter-spacing: 0.5px;
+  }
+
+  .ai-visual {
+    height: 115px;
+  }
+
+  .eclipse-core {
+    width: 76px;
+    height: 76px;
+  }
+
+  .orbit-one {
+    width: 120px;
+    height: 120px;
+  }
+
+  .orbit-two,
+  .orbit-three {
+    width: 140px;
+    height: 140px;
+  }
+
+  .calendar-cell,
+  .calendar-cell.blank {
+    min-height: 53px;
+    padding: 3px;
+  }
+
+  .calendar-day-pnl {
+    font-size: 6px;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rules-page-header,
+  .rules-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+/* =========================================================
+   MOBILE GLOW REMOVAL — ALSO APPLIES IN SAFARI
+   ========================================================= */
+
+@media screen and (max-width: 680px) {
+
+  .nav-item.active {
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  .nav-item.active svg {
+    filter: none !important;
+  }
+
+}
