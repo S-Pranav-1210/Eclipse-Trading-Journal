@@ -87,6 +87,16 @@ function TradeTable({ trades, deleteTrade, editTrade, currency }) {
   );
 }
 
+// One-time clean start: remove any old demo trades and preset rules.
+// Username and workspace settings are preserved. The marker prevents this
+// reset from running again, so newly recorded trades/rules won't be erased.
+const ECLIPSE_CLEAN_START_KEY = "eclipse_clean_start_v1";
+if (!localStorage.getItem(ECLIPSE_CLEAN_START_KEY)) {
+  localStorage.setItem("eclipse_trades", JSON.stringify([]));
+  localStorage.setItem("eclipse_rules", JSON.stringify([]));
+  localStorage.setItem(ECLIPSE_CLEAN_START_KEY, "true");
+}
+
 function App() {
   const [username, setUsername] = useState(() => localStorage.getItem("eclipse_username") || "");
   const [entered, setEntered] = useState(() => localStorage.getItem("eclipse_entered") === "true");
