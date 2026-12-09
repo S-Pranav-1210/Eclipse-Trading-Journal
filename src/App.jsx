@@ -10,6 +10,7 @@ import {
   CirclePlus
 } from "lucide-react";
 import "./index.css";
+import JarvisCore from "./JarvisCore";
 
 const navItems = [
   { label: "Dashboard", icon: LayoutDashboard },
@@ -434,43 +435,9 @@ function App() {
             <section className="eclipse-ai-panel">
               <div className="ai-panel-top"><div className="ai-panel-label"><span className="ai-status-dot"/>ECLIPSE INTELLIGENCE<span className="ai-live-badge">PERSONAL ANALYSIS</span></div><span className="ai-version">ECLIPSE · CORE</span></div>
               <div className="ai-panel-content">
-                <div className="ai-visual">
-                  <div className="holo-stage" aria-hidden="true">
-                    <div className="holo-grid" />
-                    <div className="holo-floor" />
-
-                    <div className="holo-ring holo-ring-outer" />
-                    <div className="holo-ring holo-ring-mid" />
-                    <div className="holo-ring holo-ring-inner" />
-                    <div className="holo-ticks" />
-                    <div className="holo-radar" />
-
-                    <div className="holo-crosshair">
-                      <span /><span /><span /><span />
-                    </div>
-
-                    <div className="holo-core">
-                      <div className="holo-core-glow" />
-                      <div className="holo-core-sphere" />
-                      <div className="holo-core-highlight" />
-                      <div className="holo-core-orbit" />
-                    </div>
-
-                    <div className="holo-scanline" />
-                    <div className="holo-node holo-node-1" />
-                    <div className="holo-node holo-node-2" />
-                    <div className="holo-node holo-node-3" />
-                    <div className="holo-node holo-node-4" />
-
-                    <div className="holo-label holo-label-left">
-                      <span>CORE SYSTEM</span><strong>ONLINE</strong>
-                    </div>
-                    <div className="holo-label holo-label-right">
-                      <span>NEURAL LINK</span><strong>ACTIVE</strong>
-                    </div>
-                    <div className="holo-coordinate">ECLIPSE // INTELLIGENCE</div>
-                  </div>
-                </div>
+               <div className="ai-visual">
+                 <JarvisCore />
+              </div>
                 <div className="ai-analysis"><span className="ai-eyebrow">YOUR TRADING PROFILE</span><h2>{dashboardTrades.length === 0 ? <>Your journey begins <em>here.</em></> : dashPnL > 0 ? <>Your edge is taking <em>shape.</em></> : dashPnL < 0 ? <>Focus on process, not <em>profit.</em></> : <>Consistency creates <em>your edge.</em></>}</h2><p>{dashboardTrades.length === 0 ? "Start recording your trades to unlock your performance insights, patterns and personal trading statistics." : `You've recorded ${dashboardTrades.length} trades with a ${dashWinRate.toFixed(1)}% win rate. Your profit factor is ${dashPF.toFixed(2)}. Use your journal to identify what works and refine your execution.`}</p><div className="ai-insight-chips"><span>Win rate · {dashWinRate.toFixed(1)}%</span><span>Profit factor · {dashPF.toFixed(2)}</span><span>Trades · {dashboardTrades.length}</span></div><button className="ai-action-button" onClick={() => changePage("Analytics")}>Explore Performance<ArrowUpRight size={16}/></button></div>
               </div>
               <div className="ai-panel-footer"><div><span>RECORDED TRADES</span><strong>{dashboardTrades.length}</strong></div><div><span>WIN RATE</span><strong className="metric-green">{dashWinRate.toFixed(1)}%</strong></div><div><span>PROFIT FACTOR</span><strong className="metric-cyan">{dashPF.toFixed(2)}</strong></div><div><span>ACCOUNT STATUS</span><strong>{dashboardTrades.length ? "TRACKING ACTIVE" : "AWAITING DATA"}</strong></div></div>
